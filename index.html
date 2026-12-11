@@ -1609,7 +1609,8 @@ function submitPaymentProof() {
 var LP_SHOES = ['Size 6 \u00B7 Beige', 'Size 7 \u00B7 Black', 'Size 9 \u00B7 Black', 'I\u2019ll bring my own'];
 var _lp = { booking: null, shoe: '' };
 // Only Prestige + Styleshots picks a gown here; Coat Code, Angelic Muse and Twofold come with their outfit.
-function lpWantsGown(pkg) { return /^the look lab:\s*prestige\s*\+\s*styleshots/i.test(pkg || ''); }
+// The free gown ends after 31 Dec 2026 (Manila); from then a gown is a paid add-on picked on the Look Lab page.
+function lpWantsGown(pkg) { return /^the look lab:\s*prestige\s*\+\s*styleshots/i.test(pkg || '') && new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10) <= '2026-12-31'; }
 function lpShow(b) {
   var card = document.getElementById('lp-card');
   if (!/^the look lab/i.test(b.pkg || '')) { card.style.display = 'none'; _lp.booking = null; return; }
